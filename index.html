@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence Quest | Master Music Theory the Playful Way</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">Cadence<span>Quest</span></div>
+    <nav class="main-nav">
+      <a href="#learning-path">Learning Path</a>
+      <a href="#games">Arcade</a>
+      <a href="#practice-lab">Practice Lab</a>
+      <a href="#progress">Progress</a>
+    </nav>
+    <button class="cta" id="cta-start">Start Practicing</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Learn music theory with Duolingo-inspired quests, streaks, and sounds.</h1>
+        <p>Level up your ear, master chords, and crush rhythmic challenges through interactive games that feel more like play than practice.</p>
+        <div class="hero-actions">
+          <button class="cta" id="hero-start">Begin Lesson</button>
+          <button class="secondary" id="hero-demo">Watch Demo</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="streak">🔥 7 day streak</p>
+        <h2>Today's Focus</h2>
+        <ul>
+          <li>🎼 Identify notes on the treble staff</li>
+          <li>🎶 Build a C major scale</li>
+          <li>🥁 Clap quarter-note rhythms</li>
+        </ul>
+        <button class="cta ghost" id="daily-quest">Start daily quest</button>
+      </div>
+    </section>
+
+    <section class="trust">
+      <p>Trusted by music teachers, choirs, and curious creators around the world.</p>
+      <div class="avatars">
+        <span aria-hidden="true">🎹</span>
+        <span aria-hidden="true">🎻</span>
+        <span aria-hidden="true">🎺</span>
+        <span aria-hidden="true">🎧</span>
+      </div>
+    </section>
+
+    <section class="learning-path" id="learning-path">
+      <h2>Pick your learning path</h2>
+      <div class="module-grid" id="module-grid"></div>
+    </section>
+
+    <section class="mentor-callout">
+      <div>
+        <h3>Guided by real teachers</h3>
+        <p>Each quest is designed with certified music educators to build solid foundations, whether you're prepping for exams or writing your next track.</p>
+      </div>
+      <div>
+        <h3>Micro lessons, massive impact</h3>
+        <p>Five-minute lessons mix storytelling, ear training, and quizzes so you always know the <em>why</em> behind every sound you hear.</p>
+      </div>
+    </section>
+
+    <section class="games" id="games">
+      <h2>Arcade of theory quests</h2>
+      <p class="section-intro">Mini-games adapt to your level with streaks, timers, and bonus XP—just like Duolingo, but for music.</p>
+      <div class="game-grid">
+        <article class="game-card" id="note-sprint">
+          <h3>Note Sprint</h3>
+          <p>Identify the note before the timer fades. Visualize the staff, hear the pitch, and tap the correct answer.</p>
+          <div class="note-display" id="note-display">A</div>
+          <div class="option-group" id="note-options"></div>
+          <button class="cta ghost" id="note-next">New note</button>
+        </article>
+        <article class="game-card" id="scale-forge">
+          <h3>Scale Forge</h3>
+          <p>Build major and minor scales by selecting the correct tones in sequence. Earn combo multipliers for perfect runs.</p>
+          <div class="scale-target">
+            <span>Make a <strong id="scale-type"></strong> scale starting on <strong id="scale-tonic"></strong></span>
+          </div>
+          <div class="scale-progress" id="scale-progress"></div>
+          <div class="option-group" id="scale-options"></div>
+          <button class="cta ghost" id="scale-reset">Reset scale</button>
+        </article>
+        <article class="game-card" id="chord-hero">
+          <h3>Chord Hero</h3>
+          <p>Match chord names to their tone stacks. Drag and drop tones into place, then test your ear.</p>
+          <div class="chord-target" id="chord-target">Major chord built on C</div>
+          <div class="draggable-pool" id="chord-pool"></div>
+          <div class="drop-zone" id="chord-zone" aria-label="Chord tones drop zone"></div>
+          <button class="cta ghost" id="chord-check">Check chord</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="practice-lab" id="practice-lab">
+      <h2>Practice Lab</h2>
+      <p class="section-intro">Warm up, then jump into challenges. The lab keeps your momentum with streaks, hints, and XP rewards.</p>
+      <div class="lab-grid">
+        <div class="lab-card">
+          <h3>Ear Elevation</h3>
+          <p>Guess the interval you hear. Use the replay button to listen again before locking your answer.</p>
+          <div class="ear-controls">
+            <button class="cta" id="ear-play">Play interval</button>
+            <button class="secondary" id="ear-replay">Replay</button>
+          </div>
+          <div class="option-group" id="ear-options"></div>
+          <p class="feedback" id="ear-feedback" role="status"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Rhythm Relay</h3>
+          <p>Clap or tap the pattern you see. Our animated metronome tracks your timing accuracy.</p>
+          <div class="rhythm-display" id="rhythm-display">♩ ♩ ♫ ♩</div>
+          <button class="cta" id="rhythm-start">Start tapping</button>
+          <canvas id="metronome" width="260" height="120" aria-hidden="true"></canvas>
+          <p class="feedback" id="rhythm-feedback"></p>
+        </div>
+        <div class="lab-card">
+          <h3>Composer's Corner</h3>
+          <p>Drag motifs onto the timeline to hear how harmony evolves. Unlock lore about famous composers along the way.</p>
+          <div class="timeline" id="timeline"></div>
+          <div class="motif-pool" id="motif-pool"></div>
+          <button class="cta ghost" id="motif-play">Play sequence</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress" id="progress">
+      <h2>Your streak &amp; stats</h2>
+      <div class="progress-grid">
+        <div class="progress-card">
+          <h3>XP Tracker</h3>
+          <p><span id="xp-value">0</span> XP earned today</p>
+          <div class="xp-bar">
+            <div class="xp-fill" id="xp-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="progress-card">
+          <h3>Achievements</h3>
+          <ul id="achievement-list" class="achievement-list"></ul>
+        </div>
+        <div class="progress-card">
+          <h3>Weekly goals</h3>
+          <ul class="goals">
+            <li><label><input type="checkbox" data-goal="streak"> Keep streak alive for 7 days</label></li>
+            <li><label><input type="checkbox" data-goal="scales"> Master 5 new scales</label></li>
+            <li><label><input type="checkbox" data-goal="chords"> Conquer 20 chord challenges</label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="stories">
+      <h2>Learner spotlights</h2>
+      <div class="story-grid">
+        <article class="story-card">
+          <p>“CadenceQuest turned scary theory into addictive quests. Now I improvise on piano without second-guessing my chords.”</p>
+          <span>— Maya, producer &amp; vocalist</span>
+        </article>
+        <article class="story-card">
+          <p>“I use it with my middle school band every week. Students beg to unlock the ‘rhythm relay boss.’”</p>
+          <span>— Mr. Ellis, music teacher</span>
+        </article>
+        <article class="story-card">
+          <p>“Easily the most fun I’ve had practicing ear training. The streak reminders keep me coming back.”</p>
+          <span>— Zoe, guitarist</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <h3>Join the beta</h3>
+      <form class="beta-form" id="beta-form">
+        <label for="beta-email" class="sr-only">Email address</label>
+        <input type="email" id="beta-email" placeholder="you@email.com" required />
+        <button type="submit" class="cta">Get early access</button>
+      </form>
+    </div>
+    <div class="footer-links">
+      <a href="#">Curriculum guide</a>
+      <a href="#">Teacher hub</a>
+      <a href="#">Help center</a>
+    </div>
+    <p class="footer-copy">Made with 🎵 for curious musicians. © CadenceQuest 2024.</p>
+  </footer>
+
+  <template id="motif-template">
+    <div class="motif" draggable="true"></div>
+  </template>
+
+  <script src="scripts/app.js" type="module"></script>
+</body>
+</html>
